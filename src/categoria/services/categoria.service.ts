@@ -36,7 +36,7 @@ export class CategoriaService {
             
     }
 
-    async findByDepartamento(departamento: string): Promise<Categoria[]> {
+    async findAllByDepartamento(departamento: string): Promise<Categoria[]> {
         return await this.categoriaRepository.find({
             where: {
                 departamento: ILike(`%${departamento}%`)

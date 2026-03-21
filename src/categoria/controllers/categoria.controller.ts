@@ -20,8 +20,8 @@ export class CategoriaController {
 
   @Get('/departamento/:departamento')
   @HttpCode(HttpStatus.OK)
-  findByDepartamento(@Param('departamento') departamento: string): Promise<Categoria[]> {
-    return this.categoriaService.findByDepartamento(departamento);
+  findAllByDepartamento(@Param('departamento') departamento: string): Promise<Categoria[]> {
+    return this.categoriaService.findAllByDepartamento(departamento);
   }
 
   @Post()
