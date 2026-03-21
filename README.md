@@ -1,98 +1,186 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Projeto Brechó - Backend com NestJS
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+<br />
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+<div align="center">
+    <img src="https://i.imgur.com/icgjsRQ.png" title="source: imgur.com" width="50%"/>
+</div>
 
-## Description
+<br />
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+<div align="center">
+  <img src="https://img.shields.io/github/languages/top/rafaelq80/brecho_nest_tjs13?style=flat-square" />
+  <img src="https://img.shields.io/github/repo-size/rafaelq80/brecho_nest_tjs13?style=flat-square" />
+  <img src="https://img.shields.io/github/languages/count/rafaelq80/brecho_nest_tjs13?style=flat-square" />
+  <img src="https://img.shields.io/github/last-commit/rafaelq80/brecho_nest_tjs13?style=flat-square" />
+  <img src="https://img.shields.io/github/issues/rafaelq80/brecho_nest_tjs13?style=flat-square" />
+  <img src="https://img.shields.io/github/issues-pr/rafaelq80/brecho_nest_tjs13?style=flat-square" />
+  <img src="https://img.shields.io/badge/status-construção-yellow" alt="Status: Em Construção">
+</div>
 
-## Project setup
 
-```bash
-$ npm install
+
+<br />
+
+## 1. Descrição
+
+O **Brechó** é uma aplicação que permite **gerenciar um catálogo de produtos de moda e itens usados**, possibilitando cadastrar, consultar, atualizar e remover produtos, além de organizá-los por categorias.
+
+Este projeto foi desenvolvido com fins educacionais, simulando o funcionamento de um **sistema de brechó online**, com o objetivo de praticar conceitos de **APIs REST utilizando NestJS e TypeScript**.
+
+Entre os principais recursos de um brechó, destacam-se:
+
+1. Cadastro, consulta, edição e remoção de produtos
+2. Classificação dos produtos por categorias (exemplo: Moda Feminina, Calçados, Acessórios)
+3. Organização do catálogo por tipo de item
+4. Listagem de produtos por categoria
+
+<br />
+
+## 2. Sobre esta API
+
+A API do **Brechó** foi desenvolvida utilizando **TypeScript** e o **framework NestJS**, seguindo princípios de **Arquitetura em Camadas, Injeção de Dependência e APIs REST**.
+
+A aplicação fornece endpoints para gerenciamento dos recursos **Produto** e **Categoria**, permitindo a organização e consulta dos itens disponíveis no brechó.
+
+<br />
+
+### 2.1. Principais funcionalidades da API:
+
+1. Consulta, criação e gerenciamento de categorias
+2. Cadastro, edição, listagem e exclusão de produtos
+3. Associação de produtos a categorias
+4. Listagem de produtos por categoria
+5. Estrutura pronta para expansão (exemplo: autenticação futura)  
+
+<br />
+
+## 3. Diagrama de Classes
+
+O **Diagrama de Classes** representa a estrutura do sistema, mostrando classes, atributos e o relacionamento entre **Produto** e **Categoria**.
+
+```mermaid
+classDiagram
+class Produto {
+  - id : number
+  - nome : string
+  - tamanho : string
+  - preco : number
+  - foto : string
+  - categoria : Categoria
+}
+class Categoria {
+  - id : number
+  - nome : string
+  - produtos : Produto[]
+}
+Categoria --> Produto : classifica
 ```
 
-## Compile and run the project
+## 4. Diagrama Entidade-Relacionamento (DER)
 
-```bash
-# development
-$ npm run start
+O **DER** representa como os dados estão organizados no banco de dados relacional, incluindo tabelas e relacionamentos.
 
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+```mermaid
+erDiagram
+    tb_categorias ||--o{ tb_produtos : classifica
+    tb_categorias {
+        bigint id PK
+        varchar nome
+    }
+    tb_produtos {
+        bigint id PK
+        varchar nome
+        varchar tamanho
+        decimal preco
+        varchar foto
+        bigint categoria_id FK
+    }
 ```
 
-## Run tests
+## 5. Tecnologias utilizadas
+
+| Item                          | Descrição  |
+| ----------------------------- | ---------- |
+| **Runtime**                   | Node.js    |
+| **Linguagem de programação**  | TypeScript |
+| **Framework**                 | NestJS     |
+| **ORM**                       | TypeORM    |
+| **Banco de dados Relacional** | MySQL      |
+
+## 6. Requisitos
+
+Para executar o projeto localmente, você precisará ter instalado:
+
+- [Node.js](https://nodejs.org/) (versão 18 ou superior)
+- [MySQL](https://dev.mysql.com/downloads/)
+- [Visual Studio Code](https://code.visualstudio.com/)
+- [Insomnia](https://insomnia.rest/download)
+- [Nest CLI](https://docs.nestjs.com/cli/overview)
+
+Instalação do Nest CLI:
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+npm install -g @nestjs/cli
 ```
 
-## Deployment
+## 7. Como Executar o projeto
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+### 7.1. Clonando o Repositório
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+Clone o repositório do projeto:
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+git clone https://github.com/rafaelq80/brecho_nest_tjs13.git
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+Entre na pasta do projeto:
 
-## Resources
+```bash
+cd brecho_nest_tjs13
+```
 
-Check out a few resources that may come in handy when working with NestJS:
+### 7.2. Instalando as dependências
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+Execute o comando abaixo para instalar as dependências do projeto:
 
-## Support
+```bash
+npm install
+```
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+### 7.3. Executando a aplicação
 
-## Stay in touch
+Para iniciar a aplicação em modo de desenvolvimento:
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+```bash
+npm run start:dev
+```
 
-## License
+A aplicação será iniciada no endereço:
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+```
+http://localhost:4000
+```
+
+
+
+## 8. Implementações Futuras
+
+-  Consulta de produtos pelo maior e menor preço
+-  Segurança completa da aplicação
+-  Cobertura de testes
+-  Deploy da aplicação
+
+## 9. Contribuição
+
+Este repositório faz parte de um projeto educacional, mas contribuições são bem-vindas. Caso tenha sugestões, correções ou melhorias, você pode:
+
+- Criar uma **Issue**
+- Enviar um **Pull Request**
+- Compartilhar com outros desenvolvedores que estejam aprendendo **NestJS** e **APIs REST**
+
+## 10. Contato
+
+Desenvolvido por **Rafael**
+
+Para dúvidas, sugestões ou colaborações, entre em contato via **GitHub** ou abra uma **issue** no repositório.
