@@ -10,7 +10,7 @@ export class Categoria {
 
     @IsNotEmpty()
     @Column({length: 100, nullable: false})
-    nome: string
+    departamento: string
     
     @OneToMany(() => Produto, (produto) => produto.categoria)
     produto: Produto[]
