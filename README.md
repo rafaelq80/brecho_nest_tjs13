@@ -71,7 +71,7 @@ class Produto {
 }
 class Categoria {
   - id : number
-  - nome : string
+  - departamento : string
   - produtos : Produto[]
 }
 Categoria --> Produto : classifica
@@ -85,8 +85,8 @@ O **DER** representa como os dados estão organizados no banco de dados relacion
 erDiagram
     tb_categorias ||--o{ tb_produtos : classifica
     tb_categorias {
-        bigint id PK
-        varchar nome
+        int id PK
+        varchar departamento
     }
     tb_produtos {
         bigint id PK
@@ -94,7 +94,7 @@ erDiagram
         varchar tamanho
         decimal preco
         varchar foto
-        bigint categoria_id FK
+        int categoria_id FK
     }
 ```
 
